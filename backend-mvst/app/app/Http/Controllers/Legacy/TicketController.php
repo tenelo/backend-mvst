@@ -481,6 +481,7 @@ class TicketController extends Controller
                 DB::rollBack();
                 return response()->json([
                     'success' => false,
+                    'code' => 'places_expirees',
                     'message' => 'Place(s) non réservée(s) ou expirée(s) : '.implode(', ', $placesNonDetenues),
                 ], 200);
             }
@@ -528,7 +529,7 @@ class TicketController extends Controller
             }
 
             if (str_contains($e->getMessage(), 'idx_tickets_doc_place_valide')) {
-                return response()->json(['success' => false, 'message' => 'Une ou plusieurs places viennent d\'être vendues à quelqu\'un d\'autre. Merci de réessayer.'], 200);
+                return response()->json(['success' => false, 'code' => 'places_vendues', 'message' => 'Une ou plusieurs places viennent d\'être vendues à quelqu\'un d\'autre. Merci de réessayer.'], 200);
             }
 
             return response()->json(['success' => false, 'message' => 'Erreur : '.$e->getMessage()], 200);
